@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this repository."
+type: software
+title: "Organizy Open Source Template"
+abstract: "An open-source repository template with community guidance, CI, and pinned GitHub Spec Kit support."
+authors:
+  - name: "Organizy contributors"
+repository-code: "https://github.com/organizyio/oss-template"
+url: "https://github.com/organizyio/oss-template"
+license: MIT
