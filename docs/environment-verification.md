@@ -6,7 +6,40 @@ Repository entry points, schema validation, native setup, and non-root container
 behavior are checked independently of desktop selection and platform publication.
 Consult this PR's CI checks for exact head-commit results.
 
-## Live Codex Cloud execution
+## Published Codex Cloud environment
+
+Personal environment `oss-template-development` was published with Only me
+visibility, repository `organizyio/oss-template`, and exact commit pin
+`55adf8e76ad662313d175c42a7c5d6cacd1cca65`.
+The install script delegates to the repository bootstrap and full verification;
+the Start skill follows `.agents/skills/start-environment/SKILL.md`.
+
+A fresh task selected that named environment. Its platform status confirmed the
+source version equals the latest published version. Command records were
+inspected: bootstrap twice, full verification (schema, `make check`, `make lint`),
+and all four environment boundary tests exited zero. Initial and final HEAD
+matched the pin, and both Git statuses were clean. Runtime: Debian 13.7,
+Linux x86_64, Python 3.12.14. All pinned development tools matched.
+
+Restricted networking remained enforced, with package-manager domains and the
+single additional host `cursor.com`. A fresh schema request returned HTTP 200 and
+matched the reviewed SHA-256. No provider secrets, runtime credentials, source
+changes, or Git identity changes were introduced by the verification tasks.
+
+The original setup instances retained an older network policy after the draft
+save. The fresh tasks received the published policy and verified actual access.
+The template's preliminary readiness probe found a missing schema cache and
+could not write its receipt under read-only execution. The configured bootstrap
+then prepared the cache through approved execution; both required bootstrap
+runs and subsequent full verification passed.
+
+Private environment/version/task identifiers, publication observations, and
+command receipts are retained by the maintainer. The local receipt remains
+`managed_cloud_receipt: null`; publication is established by independent platform
+metadata. These environments intentionally retain the tested commit pins even
+when later documentation updates advance the PR branches.
+
+## Earlier default Codex Cloud execution
 
 A fresh default Codex Cloud task checked out commit `a93b320938324326c7864691eb74a48fa9ea0498`
 on `feat/agent-environments`. The task's command records confirm exit status zero
@@ -24,7 +57,7 @@ publication of a reusable repository-specific environment. The local receipt's
 | Surface | Status | Required evidence |
 | --- | --- | --- |
 | Codex fresh default cloud task | Passed at SHA above | Actual command records inspected |
-| Codex reusable cloud environment | Pending | Published environment/version and fresh task |
+| Codex reusable cloud environment | Passed at published pin above | Published source version and fresh-task command records inspected |
 | Codex local desktop selection/actions | Blocked | Computer-use access to the application is denied; app-selected action/worktree result still needed |
 | Editor cloud managed Build | Blocked | Account has exhausted included Cloud Agent usage; successful active Build/version and fresh task still needed |
 | Local editor worktree UI | Passed as described below | App-created worktree, automatic setup, integrated-terminal verification |
