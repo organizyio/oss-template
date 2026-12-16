@@ -4,6 +4,9 @@ A language-neutral starting point for Organizy community projects, with GitHub
 community files, baseline CI, and pinned [Spec Kit](https://github.com/github/spec-kit)
 support. This repository is a template, not an application.
 
+For user-facing projects, adapt the [design guide](DESIGN.md),
+[UX conventions](docs/ux/README.md) and [Spec Kit templates](docs/spec-kit.md#ux-artifacts).
+
 ## Start a project
 
 1. Choose **Use this template → Create a new repository** on GitHub, or run:

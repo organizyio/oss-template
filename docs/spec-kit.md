@@ -56,3 +56,36 @@ Spec Kit owns feature specifications and plans. AOK may supply portable agent
 roles and policy; swarmd may coordinate runtime attempts and leases. Integration
 with those projects is future work. Do not maintain duplicate feature task lists
 in multiple systems without an explicit synchronization contract.
+
+## UX artifacts
+
+For a user-facing feature, link requirements to [current flows](ux/README.md)
+and put behavioral constraints in the feature's contracts as needed.
+The [flow template](../.specify/templates/ux-flow-template.md) and
+[acceptance template](../.specify/templates/ux-checklist-template.md) are
+project-owned additions. Copy them explicitly after creating a feature.
+Spec Kit does not automatically populate these two documents.
+
+Run from the repository root. Set the feature directory and flow slug first.
+The example uses this template's documentation feature.
+
+```sh
+feature=specs/002-ux-documentation
+flow=adopt-ux-docs
+(
+  set -eu
+  test -f "$feature/spec.md"
+  mkdir -p docs/ux/flows "$feature/checklists"
+  if ! test -e "docs/ux/flows/$flow.md"; then
+    cp -n .specify/templates/ux-flow-template.md "docs/ux/flows/$flow.md"
+  fi
+  if ! test -e "$feature/checklists/ux.md"; then
+    cp -n .specify/templates/ux-checklist-template.md "$feature/checklists/ux.md"
+  fi
+)
+```
+
+Existing files are preserved. Edit placeholders, add links in both directions,
+and add a row to the flow index. Reuse the feature checklist for related flows.
+Keep implementation work in `tasks.md`. During upgrades preserve the two
+local templates and review them separately from upstream-generated files.

@@ -14,3 +14,12 @@ Future template changes should arrive as focused pull requests.
 
 The template's CI validates scaffold structure and Spec Kit wiring. It does not
 establish product correctness, supported platforms, or release readiness.
+
+## User-facing projects
+
+Adapt [DESIGN.md](../DESIGN.md) and the [UX index](ux/README.md) to your
+audience. Remove the fictional example and its index row together. Preserve
+existing flow documents. Follow [Spec Kit copy steps](spec-kit.md#ux-artifacts)
+for a new journey. Replace the sample feature path with your own before
+removing template-specific feature history. Adapt the template scaffold
+checks when retiring template-only files.

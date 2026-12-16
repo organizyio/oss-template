@@ -14,3 +14,10 @@ out of Git. Use verbose logs when helpful; never log sensitive payloads.
 
 Spec Kit owns feature intent and planning artifacts. AOK integrations are optional;
 swarmd integrations are optional. Neither integration is shipped by this template.
+
+For user-facing changes, update the affected [UX flows](docs/ux/README.md),
+Spec Kit requirements, acceptance checklist and verification evidence in
+the same change. Use the [project templates](docs/spec-kit.md#ux-artifacts)
+when creating a flow. Distinguish simulated coverage from live observations.
+Use synthetic examples and sanitized visuals. Internal-only changes need no
+new flow document.
