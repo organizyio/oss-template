@@ -7,6 +7,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = (
+    "DESIGN.md", "docs/ux/README.md", "docs/ux/principles.md", "docs/ux/components.md",
+    ".specify/templates/ux-flow-template.md", ".specify/templates/ux-checklist-template.md",
     "scripts/bootstrap.sh", "scripts/verify-environment.sh", "requirements-dev.txt",
     ".codex/environments/environment.toml", ".cursor/environment.json", ".cursor/worktrees.json",
     "docs/environments.md", "config/environment-schema.json",

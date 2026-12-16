@@ -14,3 +14,9 @@ in the pull request. New pull requests should start as drafts while incomplete.
 
 All contributions are made under the repository's license. Preserve upstream
 copyright and license notices when adapting third-party code.
+
+## User-facing changes
+
+Link the [journey](docs/ux/README.md) to feature requirements, update the
+[UX checklist](docs/spec-kit.md#ux-artifacts) and describe tested surfaces
+and gaps in the pull request. Use synthetic examples and sanitized visuals.
