@@ -1,0 +1,16 @@
+package benchmarks_test
+
+import (
+	"errors"
+	"testing"
+
+	lib "@MODULE@"
+)
+
+func BenchmarkIsCode(b *testing.B) {
+	err := lib.NewError(lib.ErrCodeUnknown, errors.New("sample"))
+	b.ReportAllocs()
+	for b.Loop() {
+		lib.IsCode(err, lib.ErrCodeUnknown)
+	}
+}

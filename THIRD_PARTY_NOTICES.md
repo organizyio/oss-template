@@ -30,3 +30,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Go library starter
+
+Adapted from [ArmanAvanesyan/go-lib-template](https://github.com/ArmanAvanesyan/go-lib-template/tree/2543a0275f0f095d2db07cdb7e7dd9591ff6e471)
+at `2543a02`. Copyright (c) 2026 ArmanAvanesyan. The
+[original MIT notice](starters/go-library/LICENSE.go-lib-template.tmpl)
+is also copied to the generated library as `LICENSE.go-lib-template`.

@@ -1,0 +1,32 @@
+package @PACKAGE@_test
+
+import (
+	"errors"
+	"fmt"
+	"testing"
+
+	lib "@MODULE@"
+)
+
+func ExampleAnswer() {
+	fmt.Println(lib.Answer())
+	// Output: 42
+}
+
+func TestNil(t *testing.T) {
+	if lib.NewError(lib.ErrCodeUnknown, nil) != nil || lib.IsCode(nil, lib.ErrCodeUnknown) {
+		t.Fatal("unexpected error for nil input")
+	}
+}
+
+func FuzzWrappedError(f *testing.F) {
+	f.Add("failure")
+	f.Add("")
+	f.Fuzz(func(t *testing.T, message string) {
+		cause := errors.New(message)
+		err := fmt.Errorf("request: %w", lib.NewError(lib.ErrCodeUnknown, cause))
+		if !errors.Is(err, cause) || !lib.IsCode(err, lib.ErrCodeUnknown) || lib.IsCode(err, "other") {
+			t.Fatal("lost error identity or classification")
+		}
+	})
+}

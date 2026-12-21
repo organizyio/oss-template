@@ -20,6 +20,12 @@ support. This repository is a template, not an application.
 The first pilot is [hermes-telegram-auth](https://github.com/organizyio/hermes-telegram-auth).
 See [the project catalog](docs/projects.md) and [template adoption](docs/template-adoption.md).
 
+## Go libraries
+
+For a new Go library, follow the [optional Go starter](docs/go-library.md).
+It generates a dependency-free module, an example client and tests in the
+checkout. Other projects can skip this step.
+
 ## Development
 
 Python 3.11+ and Make are sufficient for the baseline checks. Spec Kit also needs
