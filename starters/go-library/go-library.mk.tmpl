@@ -1,0 +1,12 @@
+.PHONY: go-check go-bench go-fuzz
+go-check:
+	@files=$$(gofmt -l .) && test -z "$$files" || { echo "$$files"; exit 1; }
+	go vet ./...
+	go test -race -cover ./...
+	go test -tags=integration ./integration
+
+go-bench:
+	go test -bench=. -benchmem ./benchmarks
+
+go-fuzz:
+	go test -fuzz=FuzzWrappedError -fuzztime=10s .

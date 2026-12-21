@@ -1,0 +1,53 @@
+package @PACKAGE@
+
+import "errors"
+
+// ErrorCode represents a machine-readable classification of an error.
+// Adopters can extend this set with project-specific codes.
+type ErrorCode string
+
+const (
+	// ErrCodeUnknown is used when no more specific error code applies.
+	ErrCodeUnknown ErrorCode = "unknown"
+)
+
+// Error wraps a Go error with an optional ErrorCode.
+// This pattern is intentionally small and generic so adopters can expand it.
+type Error struct {
+	Code ErrorCode
+	Err  error
+}
+
+// Error implements the error interface.
+func (e Error) Error() string {
+	if e.Err == nil {
+		return ""
+	}
+	return e.Err.Error()
+}
+
+// Unwrap returns the underlying error for compatibility with errors.Is / errors.As.
+func (e Error) Unwrap() error {
+	return e.Err
+}
+
+// NewError constructs an Error with the given code and underlying error.
+// If err is nil, NewError returns nil.
+func NewError(code ErrorCode, err error) error {
+	if err == nil {
+		return nil
+	}
+	return Error{Code: code, Err: err}
+}
+
+// IsCode checks the first Error value found in the chain.
+func IsCode(err error, code ErrorCode) bool {
+	if err == nil {
+		return false
+	}
+	var e Error
+	if errors.As(err, &e) {
+		return e.Code == code
+	}
+	return false
+}
